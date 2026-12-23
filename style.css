@@ -169,3 +169,8 @@ footer {
         scroll-behavior: auto;
     }
 }
+
+.experience-date {
+    color: #666;
+    font-size: 15px;
+}
