@@ -4,151 +4,73 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="format-detection" content="telephone=no">
+    <meta name="description" content="Technical and personal projects by Ashish Sharma.">
     <title>Ashish Sharma | Projects</title>
     <link rel="stylesheet" href="/style.css">
 </head>
 
 <body>
     <header>
-        <h1>ASHISH SHARMA</h1>
-
-        <nav>
+        <nav aria-label="Main navigation">
             <a href="/">About</a>
             <a href="/experience/">Experience</a>
-            <a href="/projects/" class="active">Projects</a>
+            <a href="/projects/" class="active" aria-current="page">Projects</a>
             <a href="/music/">Music</a>
             <a href="/connect/">Connect with Me</a>
         </nav>
     </header>
 
     <main>
-        <h2 id="projects-top">Projects</h2>
+        <h1 class="page-title">Projects</h1>
 
-        <ul class="project-index">
-            <li>
-                <a href="#routelab">RouteLab — Bike Route Creator</a>
-            </li>
-        </ul>
+        <div class="project-grid">
 
-        <hr class="project-divider">
+            <article class="project-card">
 
-        <section class="project" id="routelab">
-            <h2>RouteLab — Bike Route Creator</h2>
-
-            <p class="project-links">
-                <a href="https://github.com/ashsharma1256/RouteLab"
-                   target="_blank" rel="noopener noreferrer">
-                    GitHub
+                <a href="/projects/routelab/"
+                   aria-label="View RouteLab project">
+                    <img class="project-thumbnail"
+                         src="/assets/routelab.webp"
+                         alt="RouteLab cycling route planning interface">
                 </a>
-            </p>
 
-            <div class="video-embed">
-                <iframe
-                    src="https://www.youtube.com/embed/7VpevbXOcYY"
-                    title="RouteLab Demonstration"
-                    loading="lazy"
-                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-                    allowfullscreen>
-                </iframe>
-            
-                <p class="video-caption">
-                    RouteLab — Application Demonstration
-                </p>
-            </div>
+                <div class="project-card-content">
 
-            <p>
-                My initial goal was to create a program that would allow a
-                user to input various preferences for their road biking
-                route and to receive different options fitting their
-                constraints. This being my first project of this kind,
-                I set out to make this a constrained optimization problem
-                without making the application rely on an LLM.
-            </p>
+                    <p class="project-date">December 2026</p>
 
-            <p>
-                I was inspired by my dissatisfaction with Strava’s route
-                planning feature. Even on the premium plan, I found that
-                the routes it suggests are all extremely similar to each
-                other, without much breadth in options, when there are
-                clearly a ton of different routes to be taken, especially
-                around where I live.
-            </p>
+                    <h2>
+                        <a href="/projects/routelab/">RouteLab</a>
+                    </h2>
 
-            <p>
-                I used Codex to build the website, and came up with the
-                following methodology, using geographic data from
-                HeiGIT’s openrouteservice (ORS):
-            </p>
+                    <p class="project-summary">
+                        Road cycling route generation through
+                        constrained optimization and stochastic search.
+                    </p>
 
-            <p>First, no route was suggested that:</p>
+                    <div class="tech-tags">
+                        <span>Python</span>
+                        <span>Optimization</span>
+                        <span>GIS</span>
+                    </div>
 
-            <ol>
-                <li>
-                    Was not within the user’s desired radius of their
-                    current location.
-                </li>
-                <li>
-                    Was not within 5 miles of the desired route length.
-                </li>
-                <li>
-                    Was not a loop IF the user desired their path to be
-                    a loop.
-                </li>
-            </ol>
+                    <div class="project-card-links">
 
-            <p>
-                For any route, the objective function was a weighted sum
-                of five functions, the first (<i>E</i>) being a distance
-                penalty, the second (<i>T</i>) being traffic exposure
-                (estimated from road classifications), the third
-                (<i>S</i>) being a road surface penalty, the fourth
-                (<i>B</i>) a retracing penalty, and the last (<i>Q</i>)
-                a difficulty matching penalty. The weights of each
-                function are dependent on the user preferences
-                (e.g. a user who prefers lower traffic will have a
-                higher weighting toward <i>T</i>). The goal is to
-                minimize this objective function.
-            </p>
+                        <a href="/projects/routelab/">
+                            View project &rarr;
+                        </a>
 
-            <p>
-                The routes are created through a stochastic search,
-                with different levels of thoroughness depending on
-                desired HeiGIT API call budget. Routes that come up in
-                this search are iteratively “improved” by changing the
-                data sent to ORS: either changing intermediate waypoints,
-                the starting point, or the route distance requested from
-                ORS. The change that is made is selected from a random
-                distribution over these categories. Because there are
-                no derivatives available from ORS to perform gradient
-                descent, the chances of a change being beneficial to the
-                objective are not guaranteed: however, we only need a
-                few improvements to happen within our API call budget
-                in order for the routes to be improved. Then, beneficial
-                changes are retained, while non-beneficial changes are
-                discarded.
-            </p>
+                        <a href="https://github.com/ashsharma1256/RouteLab"
+                           target="_blank" rel="noopener noreferrer">
+                            GitHub &#8599;
+                        </a>
 
-            <p>
-                I also used a Jaccard similarity function to discourage
-                the program from suggesting routes that were nearly
-                identical. If the similarity function
-                <i>x</i>/(<i>a</i>+<i>b</i>−<i>x</i>) between two routes
-                of unique lengths <i>a</i> and <i>b</i> sharing <i>x</i>
-                miles in common was greater than 0.65, the route with
-                the greater objective function was discarded.
-            </p>
+                    </div>
+                </div>
 
-            <p>
-                The program then chooses up to 5 candidates to show
-                to the user. More detail is shown on the Methodology
-                tab of the application (usable by downloading the
-                project from GitHub).
-            </p>
+            </article>
 
-            <p class="back-to-top">
-                <a href="#projects-top">↑ Back to projects</a>
-            </p>
-        </section>
+        </div>
     </main>
 </body>
 </html>
