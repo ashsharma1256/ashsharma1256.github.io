@@ -198,13 +198,12 @@ footer {
     margin-top: 8px;
 }
 
-/* Experience locations */
+/* Experience headings and locations */
 
 .experience-location {
-    font-size: 15px;
+    font-size: inherit;
     font-weight: normal;
     color: #777;
-    margin-left: 6px;
 }
 
 .experience-heading {
