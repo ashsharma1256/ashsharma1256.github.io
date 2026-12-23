@@ -963,3 +963,108 @@ body {
     }
 }
 
+
+/* Dark mode palette */
+
+:root {
+    color-scheme: light;
+    --tag-background: #edf0f3;
+}
+
+:root[data-theme="dark"] {
+    color-scheme: dark;
+
+    --background: #111820;
+    --surface: #1b2531;
+    --navy: #c5d8ed;
+    --text: #d8dee5;
+    --muted: #a4afbc;
+    --border: #303c49;
+    --tag-background: #263545;
+}
+
+/* Theme toggle */
+
+.theme-toggle {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 36px;
+    height: 36px;
+    padding: 7px;
+    background: transparent;
+    border: 1px solid transparent;
+    border-radius: 5px;
+    color: var(--navy);
+    cursor: pointer;
+    flex-shrink: 0;
+}
+
+.theme-toggle:hover {
+    background: var(--surface);
+    border-color: var(--border);
+}
+
+.theme-toggle:focus-visible {
+    outline: 2px solid var(--navy);
+    outline-offset: 3px;
+}
+
+.theme-toggle svg {
+    width: 21px;
+    height: 21px;
+}
+
+.sun-icon {
+    display: none;
+}
+
+[data-theme="dark"] .moon-icon {
+    display: none;
+}
+
+[data-theme="dark"] .sun-icon {
+    display: block;
+}
+
+/* Theme-dependent refinements */
+
+.tech-tags span {
+    background: var(--tag-background);
+}
+
+[data-theme="dark"] a:hover {
+    color: #e7f0fc;
+}
+
+[data-theme="dark"] .social-links a:hover {
+    background: var(--navy);
+    color: var(--background);
+}
+
+[data-theme="dark"] .headshot {
+    border-color: var(--border);
+    box-shadow: 8px 8px 8px rgba(0, 0, 0, 0.45);
+}
+
+[data-theme="dark"] .project-card:hover,
+[data-theme="dark"] .music-card:hover,
+[data-theme="dark"] .connect-card:hover {
+    border-color: var(--navy);
+    box-shadow: 0 5px 18px rgba(0, 0, 0, 0.3);
+}
+
+[data-theme="dark"] header {
+    box-shadow: 0 4px 8px -6px rgba(0, 0, 0, 0.5);
+}
+
+/* Mobile toggle */
+
+@media (max-width: 600px) {
+    .theme-toggle {
+        position: absolute;
+        top: 10px;
+        right: 20px;
+    }
+}
+
