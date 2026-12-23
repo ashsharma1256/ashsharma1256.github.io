@@ -23,29 +23,65 @@
     <main>
         <h1 class="page-title">Music</h1>
 
-        <p>
+        <div class="social-links">
+
             <a href="https://www.youtube.com/@ashishsharma3638"
-               target="_blank" rel="noopener noreferrer">YouTube</a>
-        </p>
+            target="_blank" rel="noopener noreferrer">
 
-        <div class="video-embed">
-            <iframe
-                src="https://www.youtube.com/embed/L56Sn3yVemU"
-                title="YouTube video"
-                loading="lazy"
-                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-                allowfullscreen>
-            </iframe>
-            <p class="video-caption">
-                <em>“The Rock”</em>, Final Project for MUSC1200
-                (Recording and Sound Design Techniques), Dec. 2025
-            </p>
-        </div>
+                <svg class="social-icon" viewBox="0 0 24 24"
+                    fill="currentColor" aria-hidden="true">
+                    <rect x="2" y="5" width="20" height="14" rx="4"/>
+                    <path d="M10 8.5L16 12L10 15.5Z"
+                        fill="var(--icon-cutout, var(--background))"/>
+                </svg>
 
-        <p>
+                YouTube
+            </a>
+
             <a href="https://www.instagram.com/ashish_sharma_music/"
-               target="_blank" rel="noopener noreferrer">Instagram</a>
-        </p>
+            target="_blank" rel="noopener noreferrer">
+
+                <svg class="social-icon" viewBox="0 0 24 24"
+                    fill="none" stroke="currentColor"
+                    stroke-width="2" aria-hidden="true">
+                    <rect x="3" y="3" width="18" height="18" rx="5"/>
+                    <circle cx="12" cy="12" r="4"/>
+                    <circle cx="17.5" cy="6.5" r="0.8"
+                            fill="currentColor"/>
+                </svg>
+
+                Instagram
+            </a>
+
+        </div>
+        <div class="music-grid">
+
+            <article class="music-card">
+
+                <iframe
+                    src="https://www.youtube.com/embed/L56Sn3yVemU"
+                    title="The Rock"
+                    loading="lazy"
+                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                    allowfullscreen>
+                </iframe>
+
+                <div class="music-card-content">
+
+                    <p class="music-date">December 2025</p>
+
+                    <h2>The Rock</h2>
+
+                    <p class="music-description">
+                        Final Project for MUSC1200
+                        (Recording and Sound Design Techniques)
+                    </p>
+
+                </div>
+
+            </article>
+
+        </div>
     </main>
 </body>
 </html>
