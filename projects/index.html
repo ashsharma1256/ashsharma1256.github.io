@@ -3,6 +3,22 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
+
+    <meta http-equiv="Content-Security-Policy"
+        content="
+            default-src 'self';
+            script-src 'self' https://cdn.jsdelivr.net;
+            style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://cdn.jsdelivr.net;
+            font-src 'self' https://fonts.gstatic.com https://cdn.jsdelivr.net;
+            img-src 'self' data:;
+            frame-src https://www.youtube.com https://www.youtube-nocookie.com;
+            connect-src 'self';
+            object-src 'none';
+            base-uri 'none';
+            form-action 'none';
+            upgrade-insecure-requests;
+        ">
+
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="format-detection" content="telephone=no">
     <meta name="description" content="Technical and personal projects by Ashish Sharma.">
@@ -10,6 +26,7 @@
     <script src="/theme.js"></script>
     <link rel="stylesheet" href="/style.css">
     <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
+    <script defer src="/cards.js"></script>
 </head>
 
 <body>
@@ -67,7 +84,7 @@
         <div class="project-grid">
 
             <article class="project-card"
-                 onclick="if (!event.target.closest('a')) window.location.href='/projects/routelab/';">
+                 data-project-url="/projects/routelab/">
 
                 <a href="/projects/routelab/"
                    aria-label="View RouteLab project">

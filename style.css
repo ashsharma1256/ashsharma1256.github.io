@@ -56,13 +56,6 @@ header {
     box-shadow: 0 4px 8px -6px rgba(32, 53, 79, 0.25);
 }
 
-header h1 {
-    color: var(--navy);
-    font-size: 24px;
-    font-weight: 700;
-    margin: 0 0 16px;
-}
-
 nav {
     display: flex;
     flex-wrap: wrap;
@@ -263,35 +256,11 @@ a:focus-visible {
 
 /* Experience */
 
-.experience-heading {
-    display: flex;
-    align-items: baseline;
-    flex-wrap: wrap;
-    gap: 0 10px;
-    margin-bottom: 8px;
-}
-
 .experience-heading + p {
     margin-top: 0;
 }
 
-.experience-location {
-    font-size: inherit;
-    font-weight: normal;
-    color: var(--muted);
-}
-
-.experience-date {
-    color: var(--muted);
-    font-size: 14px;
-}
-
 /* Projects */
-
-.project-index {
-    padding-left: 20px;
-    margin-bottom: 28px;
-}
 
 .project-index li {
     margin-bottom: 6px;
@@ -317,22 +286,6 @@ a:focus-visible {
     margin-top: 0;
     margin-bottom: 20px;
     font-size: 14px;
-}
-
-.project-image {
-    display: block;
-    width: 100%;
-    max-width: 550px;
-    height: auto;
-    border: 1px solid var(--border);
-    border-radius: 4px;
-    margin: 24px 0;
-}
-
-.project-divider {
-    border: 0;
-    border-top: 1px solid var(--border);
-    margin: 32px 0;
 }
 
 .back-to-top {
