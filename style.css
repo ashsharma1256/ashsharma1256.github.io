@@ -206,3 +206,15 @@ footer {
     color: #777;
     margin-left: 6px;
 }
+
+.experience-heading {
+    display: flex;
+    align-items: baseline;
+    flex-wrap: wrap;
+    gap: 0 10px;
+    margin-bottom: 8px;
+}
+
+.experience-heading + p {
+    margin-top: 0;
+}
