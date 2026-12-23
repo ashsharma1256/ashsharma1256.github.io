@@ -1103,3 +1103,69 @@ body {
 .project > ul li {
     margin-bottom: 6px;
 }
+
+/* Expandable technical sections */
+
+.technical-details {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 5px;
+    margin: 24px 0;
+}
+
+.technical-details summary {
+    padding: 16px 20px;
+    color: var(--navy);
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.technical-details summary:hover {
+    background: var(--tag-background);
+}
+
+.technical-details[open] summary {
+    border-bottom: 1px solid var(--border);
+}
+
+.details-content {
+    padding: 8px 20px 20px;
+}
+/* Page entrance */
+
+@keyframes page-enter {
+    from {
+        opacity: 0;
+        transform: translateY(5px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+main {
+    animation: page-enter 220ms ease-out;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    main {
+        animation: none;
+    }
+}
+
+/* Reading progress indicator */
+
+.reading-progress {
+    position: absolute;
+    bottom: -1px;
+    left: 0;
+    width: 100%;
+    height: 3px;
+    background: var(--navy);
+    transform: scaleX(0);
+    transform-origin: left;
+    pointer-events: none;
+}
