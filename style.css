@@ -1,5 +1,5 @@
 
-@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap');
 
 /* Global design system */
 
@@ -10,7 +10,7 @@
     --text: #30353a;
     --muted: #62676d;
     --border: #d9d9d2;
-    --font: "Space Grotesk", Arial, sans-serif;
+    --font: "Inter", Arial, sans-serif;
     --font-mono: "SF Mono", Menlo, Consolas, monospace;
     --font-editorial: Georgia, "Times New Roman", serif;
 }
@@ -129,7 +129,7 @@ a:focus-visible {
 .hero-name {
     color: var(--navy);
     font-size: clamp(44px, 6vw, 76px);
-    font-weight: 700;
+    font-weight: 900;
     line-height: 0.98;
     letter-spacing: -3px;
     text-transform: uppercase;
@@ -291,9 +291,9 @@ a:focus-visible {
 
 .project > p:not(.project-links):not(.back-to-top),
 .project > ol {
-    font-family: var(--font-editorial);
-    font-size: 17px;
-    line-height: 1.85;
+    font-family: var(--font);
+    font-size: 16px;
+    line-height: 1.8;
 }
 
 .project-links {
