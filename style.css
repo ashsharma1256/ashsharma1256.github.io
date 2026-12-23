@@ -868,3 +868,98 @@ body {
         scroll-padding-top: 160px;
     }
 }
+
+
+/* Connect page */
+
+.connect-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 16px;
+    max-width: 700px;
+    margin: 24px 0 48px;
+}
+
+.connect-card {
+    display: flex;
+    align-items: center;
+    gap: 24px;
+    padding: 24px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 5px;
+    color: var(--navy);
+    text-decoration: none;
+    transition: border-color 180ms ease,
+                box-shadow 180ms ease;
+}
+
+.connect-card:hover {
+    color: var(--navy);
+    border-color: var(--navy);
+    box-shadow: 0 5px 18px rgba(32, 53, 79, 0.10);
+}
+
+.connect-icon {
+    width: 36px;
+    height: 36px;
+    flex-shrink: 0;
+}
+
+.connect-card-content {
+    flex: 1;
+    min-width: 0;
+}
+
+.connect-card h2 {
+    font-size: 22px;
+    font-weight: 700;
+    margin: 0 0 5px;
+}
+
+.connect-card p {
+    color: var(--muted);
+    font-size: 14px;
+    margin: 0;
+    overflow-wrap: anywhere;
+}
+
+.connect-arrow {
+    font-size: 24px;
+    flex-shrink: 0;
+    transition: transform 180ms ease;
+}
+
+.connect-card:hover .connect-arrow {
+    transform: translate(3px, -3px);
+}
+
+/* Mobile connect layout */
+
+@media (max-width: 600px) {
+    .connect-card {
+        padding: 20px 16px;
+        gap: 14px;
+    }
+
+    .connect-icon {
+        width: 28px;
+        height: 28px;
+    }
+
+    .connect-card h2 {
+        font-size: 19px;
+    }
+
+    .connect-card p {
+        font-size: 12px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .connect-card,
+    .connect-arrow {
+        transition: none;
+    }
+}
+
