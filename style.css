@@ -1068,3 +1068,22 @@ body {
     }
 }
 
+/* Mathematical rendering */
+
+.katex {
+    font-size: 1.05em;
+    color: inherit;
+}
+
+.katex-display {
+    overflow-x: auto;
+    overflow-y: hidden;
+    padding: 12px 0;
+    margin: 24px 0;
+}
+
+@media (max-width: 600px) {
+    .katex {
+        font-size: 1em;
+    }
+}
