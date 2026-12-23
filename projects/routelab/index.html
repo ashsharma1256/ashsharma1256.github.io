@@ -133,68 +133,169 @@
 
             <p>First, no route was suggested that:</p>
 
-            <ol>
-                <li>
-                    Was not within the user’s desired radius of their
-                    current location.
-                </li>
-                <li>
-                    Was not within 5 miles of the desired route length.
-                </li>
-                <li>
-                    Was not a loop IF the user desired their path to be
-                    a loop.
-                </li>
-            </ol>
+            
+            <h3>Feasibility Constraints</h3>
 
             <p>
-                For any route, the objective function was a weighted sum
-                of five functions, the first (<i>E</i>) being a distance
-                penalty, the second (<i>T</i>) being traffic exposure
-                (estimated from road classifications), the third
-                (<i>S</i>) being a road surface penalty, the fourth
-                (<i>B</i>) a retracing penalty, and the last (<i>Q</i>)
-                a difficulty matching penalty. The weights of each
-                function are dependent on the user preferences
-                (e.g. a user who prefers lower traffic will have a
-                higher weighting toward <i>T</i>). The goal is to
-                minimize this objective function.
+                Let \(\gamma\) denote a candidate route, \(s(\gamma)\)
+                and \(e(\gamma)\) its starting and ending points,
+                and \(L(\gamma)\) its length in miles. Given the
+                user's current location \(p\), desired starting
+                radius \(r\), and target distance \(L^*\), a route
+                was only considered feasible if:
             </p>
+
+            <div>
+                \[
+                \begin{aligned}
+                    d(s(\gamma),p) &amp;\leq r, \\
+                    |L(\gamma)-L^*| &amp;\leq 5.
+                \end{aligned}
+                \]
+            </div>
+
+            <p>
+                Additionally, if the user requested a loop, the
+                following constraint was imposed:
+            </p>
+
+            <div>
+                \[
+                    s(\gamma)=e(\gamma).
+                \]
+            </div>
+
+            <p>
+                Let \(\Gamma\) denote the set of routes satisfying
+                these constraints.
+            </p>
+
+            <h3>Objective Function</h3>
+
+            <p>
+                For any feasible route, the objective function was
+                defined as a weighted sum of five penalty functions:
+            </p>
+
+            <div>
+                \[
+                \begin{aligned}
+                    J(\gamma) ={}&
+                    w_E E(\gamma)+w_T T(\gamma)\\
+                    &amp;+w_S S(\gamma)+w_B B(\gamma)\\
+                    &amp;+w_Q Q(\gamma).
+                \end{aligned}
+                \]
+            </div>
+
+            <ul>
+                <li>
+                    \(E(\gamma)\): Distance penalty.
+                </li>
+                <li>
+                    \(T(\gamma)\): Traffic exposure, estimated
+                    from road classifications.
+                </li>
+                <li>
+                    \(S(\gamma)\): Road surface penalty.
+                </li>
+                <li>
+                    \(B(\gamma)\): Retracing penalty.
+                </li>
+                <li>
+                    \(Q(\gamma)\): Difficulty matching penalty.
+                </li>
+            </ul>
+
+            <p>
+                The nonnegative weights are dependent on the
+                user's preferences. For example, a user who
+                prefers lower traffic will have a higher weighting
+                toward \(T\). The goal is therefore to solve
+                the constrained optimization problem:
+            </p>
+
+            <div>
+                \[
+                    \min_{\gamma\in\Gamma} J(\gamma).
+                \]
+            </div>
+
+            <h3>Stochastic Search</h3>
 
             <p>
                 The routes are created through a stochastic search,
                 with different levels of thoroughness depending on
-                desired HeiGIT API call budget. Routes that come up in
-                this search are iteratively “improved” by changing the
-                data sent to ORS: either changing intermediate waypoints,
-                the starting point, or the route distance requested from
-                ORS. The change that is made is selected from a random
-                distribution over these categories. Because there are
-                no derivatives available from ORS to perform gradient
-                descent, the chances of a change being beneficial to the
-                objective are not guaranteed: however, we only need a
-                few improvements to happen within our API call budget
-                in order for the routes to be improved. Then, beneficial
-                changes are retained, while non-beneficial changes are
-                discarded.
+                the desired HeiGIT API call budget. Candidate routes
+                are iteratively improved by modifying the data sent
+                to ORS, either by changing intermediate waypoints,
+                the starting point, or the requested route distance.
+                The type of modification is sampled from a
+                probability distribution over these categories.
             </p>
 
             <p>
-                I also used a Jaccard similarity function to discourage
-                the program from suggesting routes that were nearly
-                identical. If the similarity function
-                <i>x</i>/(<i>a</i>+<i>b</i>−<i>x</i>) between two routes
-                of unique lengths <i>a</i> and <i>b</i> sharing <i>x</i>
-                miles in common was greater than 0.65, the route with
-                the greater objective function was discarded.
+                Given a current candidate \(\gamma_k\) and a proposed
+                modification \(\widetilde{\gamma}_k\), the improvement
+                step can be expressed as:
+            </p>
+
+            <div>
+                \[
+                \gamma_{k+1} =
+                \begin{cases}
+                    \widetilde{\gamma}_k,
+                    &amp;\text{if }
+                    \widetilde{\gamma}_k\in\Gamma
+                    \text{ and }
+                    J(\widetilde{\gamma}_k)&lt;J(\gamma_k),\\
+                    \gamma_k,
+                    &amp;\text{otherwise}.
+                \end{cases}
+                \]
+            </div>
+
+            <p>
+                Because derivatives of the routing process are not
+                available from ORS, conventional gradient descent
+                cannot readily be applied. Instead, beneficial
+                modifications are retained while non-beneficial
+                modifications are discarded. Although individual
+                modifications are not guaranteed to improve the
+                objective, this approach allows for iterative
+                improvement within a finite API call budget.
+            </p>
+
+            <h3>Route Diversity</h3>
+
+            <p>
+                I also used a Jaccard similarity measure to discourage
+                the program from suggesting nearly identical routes.
+                Given two routes of lengths \(a\) and \(b\), sharing
+                \(x\) miles in common, their similarity is defined as:
+            </p>
+
+            <div>
+                \[
+                    \operatorname{Sim}(\gamma_i,\gamma_j)
+                    = \frac{x}{a+b-x}.
+                \]
+            </div>
+
+            <p>
+                Whenever
+                \(\operatorname{Sim}(\gamma_i,\gamma_j)&gt;0.65\),
+                the route with the greater objective function value
+                is discarded.
             </p>
 
             <p>
-                The program then chooses up to 5 candidates to show
-                to the user. More detail is shown on the Methodology
-                tab of the application (usable by downloading the
-                project from GitHub).
+                The program then chooses up to five candidates to
+                show to the user. More detail is available in the
+                Methodology tab of the application, which is
+                accessible by downloading the project from GitHub.
             </p>
+
 
             <p class="back-to-top">
                 <a href="/projects/">&larr; All Projects</a>

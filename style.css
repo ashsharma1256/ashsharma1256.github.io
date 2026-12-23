@@ -1087,3 +1087,19 @@ body {
         font-size: 1em;
     }
 }
+
+.project > h3 {
+    font-size: 22px;
+    font-weight: 750;
+    letter-spacing: -0.5px;
+    margin: 36px 0 14px;
+}
+
+.project > ul {
+    padding-left: 24px;
+    line-height: 1.8;
+}
+
+.project > ul li {
+    margin-bottom: 6px;
+}
