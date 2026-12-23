@@ -693,3 +693,27 @@ footer {
     border-color: var(--navy);
     box-shadow: 0 5px 18px rgba(32, 53, 79, 0.10);
 }
+
+.project-card {
+    position: relative;
+    cursor: pointer;
+}
+
+.project-card h2 a::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    cursor: pointer;
+}
+
+.project-card-links a {
+    position: relative;
+    z-index: 2;
+}
+
+@media (hover: none) {
+    .project-card h2 a::after {
+        display: none;
+    }
+}
