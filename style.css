@@ -684,13 +684,6 @@ footer {
     cursor: pointer;
 }
 
-.project-card h2 a::after {
-    content: "";
-    position: absolute;
-    inset: 0;
-    z-index: 1;
-}
-
 .project-card-links a {
     position: relative;
     z-index: 2;
