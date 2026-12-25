@@ -1,5 +1,6 @@
 
 @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap');
+@import url('https://api.fontshare.com/v2/css?f[]=switzer@300,400,401,500,600,700&display=swap');
 
 /* Global design system */
 
@@ -10,7 +11,7 @@
     --text: #30353a;
     --muted: #62676d;
     --border: #d9d9d2;
-    --font: "Inter", Arial, sans-serif;
+    --font: "Switzer", sans-serif;
     --font-mono: "SF Mono", Menlo, Consolas, monospace;
     --font-editorial: Georgia, "Times New Roman", serif;
 }
