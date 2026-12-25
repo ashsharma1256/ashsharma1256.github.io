@@ -28,7 +28,7 @@ body {
     max-width: 1100px;
     margin: 0 auto;
     padding: 0 40px;
-    background: var(--background);
+    background: transparent;
     color: var(--text);
     font-family: var(--font);
     font-size: 16px;
@@ -1162,4 +1162,59 @@ main {
     font-size: 12px;
     text-transform: uppercase;
     letter-spacing: 0.5px;
+}
+/* ========================================
+   Background textures
+   ======================================== */
+
+/* Light mode — subtle graph paper */
+
+html {
+    min-height: 100%;
+    background-color: var(--background);
+    background-attachment: fixed;
+}
+
+/* Dark mode — subtle starfield */
+
+:root[data-theme="dark"] {
+    background-image:
+        radial-gradient(
+            circle at 23px 41px,
+            rgba(197, 216, 237, 0.28) 0.7px,
+            transparent 1.2px
+        ),
+        radial-gradient(
+            circle at 87px 113px,
+            rgba(197, 216, 237, 0.17) 0.5px,
+            transparent 1px
+        ),
+        radial-gradient(
+            circle at 137px 67px,
+            rgba(197, 216, 237, 0.35) 0.9px,
+            transparent 1.5px
+        ),
+        radial-gradient(
+            circle at 173px 193px,
+            rgba(197, 216, 237, 0.14) 0.5px,
+            transparent 1px
+        ),
+        radial-gradient(
+            circle at 211px 29px,
+            rgba(197, 216, 237, 0.23) 0.7px,
+            transparent 1.2px
+        ),
+        radial-gradient(
+            circle at 59px 157px,
+            rgba(197, 216, 237, 0.19) 0.6px,
+            transparent 1.1px
+        );
+
+    background-size:
+        137px 149px,
+        173px 191px,
+        293px 311px,
+        211px 227px,
+        347px 373px,
+        109px 127px;
 }
