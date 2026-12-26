@@ -1,6 +1,7 @@
 
 @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap');
 @import url('https://api.fontshare.com/v2/css?f[]=switzer@300,400,401,500,600,700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;500;600;700&display=swap');
 
 /* Global design system */
 
@@ -249,10 +250,12 @@ a:focus-visible {
 
 .course-code {
     display: block;
-    color: var(--muted);
-    font-family: var(--font-mono);
-    font-size: 12px;
-    margin-bottom: 5px;
+    color: var(--navy);
+    font-family: var(--font);
+    font-size: 13px;
+    font-weight: 500;
+    letter-spacing: 0;
+    margin-bottom: 4px;
 }
 
 /* Experience */
