@@ -236,16 +236,16 @@ a:focus-visible {
 .coursework-grid {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 16px 40px;
+    gap: 0 40px;
     list-style: none;
     padding: 0;
-    margin: 24px 0 0;
+    margin: 16px 0 0;
 }
 
 .coursework-grid li {
     font-size: 15px;
-    line-height: 1.6;
-    padding: 10px 0 14px;
+    line-height: 1.5;
+    padding: 12px 0;
     border-bottom: 1px solid var(--border);
 }
 
@@ -256,7 +256,7 @@ a:focus-visible {
     font-size: 13px;
     font-weight: 500;
     letter-spacing: 0;
-    margin-bottom: 4px;
+    margin-bottom: 3px;
 }
 
 /* Experience */
