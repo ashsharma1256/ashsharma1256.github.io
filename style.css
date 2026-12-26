@@ -1222,3 +1222,16 @@ html {
         347px 373px,
         109px 127px;
 }
+
+.eyebrow,
+.education-date,
+.role-date,
+.project-date,
+.music-date,
+.project-status {
+    font-family: var(--font);
+    font-size: 13px;
+    font-weight: 500;
+    letter-spacing: 0;
+    text-transform: none;
+}
