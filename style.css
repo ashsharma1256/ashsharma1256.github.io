@@ -511,7 +511,7 @@ footer {
 
 .project-grid {
     display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: 28px;
     margin-bottom: 48px;
 }
@@ -714,7 +714,7 @@ footer {
 
 .music-grid {
     display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: 28px;
     margin: 32px 0 48px;
 }
@@ -1235,4 +1235,11 @@ html {
     font-weight: 500;
     letter-spacing: 0;
     text-transform: none;
+}
+
+@media (min-width: 701px) and (max-width: 1000px) {
+    .project-grid,
+    .music-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
 }
