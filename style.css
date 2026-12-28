@@ -33,7 +33,7 @@ body {
     background: transparent;
     color: var(--text);
     font-family: 'Source Sans 3', sans-serif;
-    font-weight: 600;
+    font-weight: 400;
     font-size: 14px;
     line-height: 1.75;
 }
@@ -1265,4 +1265,16 @@ html {
     aspect-ratio: 16 / 9;
     object-fit: cover;
     object-position: top;
+}
+
+/* Regular-weight body prose */
+
+main p,
+main li {
+    font-weight: 400;
+}
+
+main strong,
+main b {
+    font-weight: 600;
 }
