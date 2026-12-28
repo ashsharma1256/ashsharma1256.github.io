@@ -1258,3 +1258,11 @@ html {
     text-underline-offset: 5px;
     text-decoration-thickness: 1.5px;
 }
+
+.t20-thumbnail {
+    display: block;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    object-fit: cover;
+    object-position: top;
+}
