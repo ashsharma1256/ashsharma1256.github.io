@@ -1,0 +1,340 @@
+{
+ "schema_version": "website-demo-v1",
+ "fixtures": [
+  {
+   "fixture_id": "ipl-1304077",
+   "file": "fixtures/ipl-1304077.json",
+   "bytes": 116514,
+   "sha256": "f6e98baca49b7f9576f00c9e25bf5e70acf38cf4e5b268bf8196d731e001f49b",
+   "date": "2022-04-19",
+   "season": 2022,
+   "venue": "Dr DY Patil Sports Academy, Navi Mumbai",
+   "teams": [
+    {
+     "team_id": "ipl-royal-challengers",
+     "name": "Royal Challengers Bangalore"
+    },
+    {
+     "team_id": "ipl-lucknow-super-giants",
+     "name": "Lucknow Super Giants"
+    }
+   ],
+   "title": "Royal Challengers Bangalore v Lucknow Super Giants",
+   "simulated_path_ids": [
+    0,
+    1,
+    2,
+    3,
+    4
+   ],
+   "aggregate_paths": 1024,
+   "source_run": {
+    "seed": 704,
+    "fixture_digest": "4080ef0734e7d5d9735cff7f0d08d678f0e5b156e8cecff14fd4a90b5c598a03",
+    "simulator_digest": "64fa1ec3bd0e420c238acf6d6215d4eb82e86b3ac7400d41c220d61ca6f4480d",
+    "network_digests": [
+     "9ba8c22744e547e57ba3fed8ef2b6b3810eb00c1b86ab3ac7e32763e78863912",
+     "76caefe6c1ce3b304186c1f0afc2e1094522f0d00c391a193cd9a46c5160c561"
+    ],
+    "correction_forecast": "9586b509b6382b6d",
+    "matches_sha256": "c40fac94b200f3b38d6eda6d45d1f756446b2985e3c85d5323241fe396c0d4cb"
+   }
+  },
+  {
+   "fixture_id": "ipl-1359514",
+   "file": "fixtures/ipl-1359514.json",
+   "bytes": 136607,
+   "sha256": "8c5f31530b38f117762e287ce1439455de4bd0d0d458568942f8e3c50c58d20a",
+   "date": "2023-04-29",
+   "season": 2023,
+   "venue": "Arun Jaitley Stadium",
+   "teams": [
+    {
+     "team_id": "ipl-sunrisers-hyderabad",
+     "name": "Sunrisers Hyderabad"
+    },
+    {
+     "team_id": "ipl-delhi-capitals",
+     "name": "Delhi Capitals"
+    }
+   ],
+   "title": "Sunrisers Hyderabad v Delhi Capitals",
+   "simulated_path_ids": [
+    0,
+    1,
+    2,
+    3,
+    4
+   ],
+   "aggregate_paths": 1024,
+   "source_run": {
+    "seed": 704,
+    "fixture_digest": "b26ca17d37755e75d9965c7f0eb93e1e12c02221a9dffcf9e9e799b15d6b2da1",
+    "simulator_digest": "64fa1ec3bd0e420c238acf6d6215d4eb82e86b3ac7400d41c220d61ca6f4480d",
+    "network_digests": [
+     "087445146ce0e01c14b68742ef5efe673266abfb89c3f897754db397986b71a2",
+     "167ea54129d0bd73dd949773ae8064ad98a047596465886af487a31ea1720550"
+    ],
+    "correction_forecast": "764b10e2b446314a",
+    "matches_sha256": "3553d7c0ca13abf50192ead638877390adc00313498959cd49631885b187d4dd"
+   }
+  },
+  {
+   "fixture_id": "ipl-1359537",
+   "file": "fixtures/ipl-1359537.json",
+   "bytes": 135062,
+   "sha256": "92c920dbc10c24f9c48acb6830d6926075dc28da0d90c20bcbc99c33de2089be",
+   "date": "2023-05-16",
+   "season": 2023,
+   "venue": "Bharat Ratna Shri Atal Bihari Vajpayee Ekana Cricket Stadium, Lucknow",
+   "teams": [
+    {
+     "team_id": "ipl-lucknow-super-giants",
+     "name": "Lucknow Super Giants"
+    },
+    {
+     "team_id": "ipl-mumbai-indians",
+     "name": "Mumbai Indians"
+    }
+   ],
+   "title": "Lucknow Super Giants v Mumbai Indians",
+   "simulated_path_ids": [
+    0,
+    1,
+    2,
+    3,
+    4
+   ],
+   "aggregate_paths": 1024,
+   "source_run": {
+    "seed": 704,
+    "fixture_digest": "13a815d9db0366d9d8b86997aa939dc56a7689d96b0d870372c4e9ba3ee3c471",
+    "simulator_digest": "64fa1ec3bd0e420c238acf6d6215d4eb82e86b3ac7400d41c220d61ca6f4480d",
+    "network_digests": [
+     "087445146ce0e01c14b68742ef5efe673266abfb89c3f897754db397986b71a2",
+     "167ea54129d0bd73dd949773ae8064ad98a047596465886af487a31ea1720550"
+    ],
+    "correction_forecast": "cf1f9ef1af09b582",
+    "matches_sha256": "791cc7320c5f8d04da0e5e61405500eaaedd48425262d14bc966404b0e913d96"
+   }
+  },
+  {
+   "fixture_id": "ipl-1422120",
+   "file": "fixtures/ipl-1422120.json",
+   "bytes": 136006,
+   "sha256": "c5f4a741ca265311044ba4d6229e9f14a612ccfa9f122ad6c62ed1903350b1ae",
+   "date": "2024-03-23",
+   "season": 2024,
+   "venue": "Maharaja Yadavindra Singh International Cricket Stadium, New Chandigarh",
+   "teams": [
+    {
+     "team_id": "ipl-delhi-capitals",
+     "name": "Delhi Capitals"
+    },
+    {
+     "team_id": "ipl-punjab-kings",
+     "name": "Punjab Kings"
+    }
+   ],
+   "title": "Delhi Capitals v Punjab Kings",
+   "simulated_path_ids": [
+    0,
+    1,
+    2,
+    3,
+    4
+   ],
+   "aggregate_paths": 1024,
+   "source_run": {
+    "seed": 704,
+    "fixture_digest": "797a4440400782da8ee91a8c50e2568f35a7407ec6a21791264355f735206011",
+    "simulator_digest": "64fa1ec3bd0e420c238acf6d6215d4eb82e86b3ac7400d41c220d61ca6f4480d",
+    "network_digests": [
+     "eda745e219e9f45a5ea9c139379c5cab7e4c2d0bed846be15ef4eca0b0aac54e",
+     "04484e0b3e70390c529f2017f74c3ca29a62070147ddbb6d5dade6769ca86e13"
+    ],
+    "correction_forecast": "88ee20f877c88601",
+    "matches_sha256": "e73d259e8baf09ab923627cccf4e7b86bfbb7458d689716d2f1e0fdf3aac274f"
+   }
+  },
+  {
+   "fixture_id": "ipl-1422132",
+   "file": "fixtures/ipl-1422132.json",
+   "bytes": 137273,
+   "sha256": "54c6ba10ba6235ce5aa0a685c23f6aaae9a22b82114adf6ae521445a433852fc",
+   "date": "2024-04-01",
+   "season": 2024,
+   "venue": "Wankhede Stadium, Mumbai",
+   "teams": [
+    {
+     "team_id": "ipl-mumbai-indians",
+     "name": "Mumbai Indians"
+    },
+    {
+     "team_id": "ipl-rajasthan-royals",
+     "name": "Rajasthan Royals"
+    }
+   ],
+   "title": "Mumbai Indians v Rajasthan Royals",
+   "simulated_path_ids": [
+    0,
+    1,
+    2,
+    3,
+    4
+   ],
+   "aggregate_paths": 1024,
+   "source_run": {
+    "seed": 704,
+    "fixture_digest": "67b73e64b11c07fcf41978c010fca0160954945cb0f8d1618d23afcb7db88872",
+    "simulator_digest": "64fa1ec3bd0e420c238acf6d6215d4eb82e86b3ac7400d41c220d61ca6f4480d",
+    "network_digests": [
+     "eda745e219e9f45a5ea9c139379c5cab7e4c2d0bed846be15ef4eca0b0aac54e",
+     "04484e0b3e70390c529f2017f74c3ca29a62070147ddbb6d5dade6769ca86e13"
+    ],
+    "correction_forecast": "341d15244aff4886",
+    "matches_sha256": "f05efd89c357a6d8fbab5c133613bace9d88960b8d623fc2d913ca3d8865d837"
+   }
+  }
+ ],
+ "fixture_ids": [
+  "ipl-1304077",
+  "ipl-1359514",
+  "ipl-1359537",
+  "ipl-1422120",
+  "ipl-1422132"
+ ],
+ "model": {
+  "name": "Stage 7D forecast-mean configuration (commit e8043e3)",
+  "source": "docs/reports/termination/final-configuration.md",
+  "simulator": "optimized batched simulator, double precision",
+  "networks": "Stage 5B networks, one pair a season: seeds 0 and 1, probabilities averaged",
+  "calibration": "dynamic calibration, forecast mean, fixed for the match",
+  "match_effect": null,
+  "policies": "Stage 6 selected policies, full substitution timing",
+  "super_overs": "own rule-following policy, identity calibration"
+ },
+ "paths": {
+  "per_fixture_aggregate": 1024,
+  "per_fixture_matchcards": 5,
+  "matchcard_path_ids": [
+   0,
+   1,
+   2,
+   3,
+   4
+  ],
+  "seed": 704
+ },
+ "selection": {
+  "seed": 20261228,
+  "rule": "Every season gets one fixture. The remaining two go one each to the seasons with the smallest SHA-256 of 'website-demo:<seed>:season:<year>'. Within a season the fixtures with the smallest SHA-256 of 'website-demo:<seed>:<match>' are taken. No result, score, prediction or team enters.",
+  "population": "configs/simulation/stage-7d.json: population.fixtures (72 matches, 24 a season, 2022 to 2024)",
+  "fixtures_by_season": {
+   "2022": [
+    "ipl:1304077"
+   ],
+   "2023": [
+    "ipl:1359514",
+    "ipl:1359537"
+   ],
+   "2024": [
+    "ipl:1422120",
+    "ipl:1422132"
+   ]
+  },
+  "path_rule": "path identifiers 0 to 4, fixed before any was read"
+ },
+ "disclosures": [
+  "These are historical development fixtures from 2022 to 2024.",
+  "The model was evaluated on development seasons, not on an independent held-out test.",
+  "The simulated trajectories are stochastic realizations, not attempts to reproduce a specific historical match.",
+  "Historical Impact Player nominees use a documented proxy (the dated squad published before the match day), not the nominees actually named.",
+  "Predictive skill was insufficient to justify continued profitability-oriented development.",
+  "The model was never evaluated against market prices.",
+  "The selected fixtures were chosen by a fixed rule that looks at no result; they are not evidence of predictive accuracy."
+ ],
+ "attribution": "Match data and player identifiers from Cricsheet (https://cricsheet.org/) and the Cricsheet Register (https://cricsheet.org/register/), made available under the Open Data Commons Attribution License (ODC-By) 1.0 (https://opendatacommons.org/licenses/by/1.0/). Lists of possible Impact Players in the simulations, and some of their names, are drawn from squad pages of English Wikipedia by its contributors, licensed under CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/). Player and venue characteristics used by the model also draw on Wikidata (CC0 1.0), English Wikipedia (CC BY-SA 4.0), OpenStreetMap contributors (ODbL) and Open Topo Data (SRTM). The source data has been processed and summarised. Simulated matches are model output and did not happen. This site is not affiliated with or endorsed by the IPL, BCCI, any team or any of these sources.",
+ "wikipedia_squad_pages": [
+  {
+   "team_id": "ipl-delhi-capitals",
+   "season": 2023,
+   "revision": 1152128280,
+   "published": "2023-04-28T11:25:49Z",
+   "url": "https://en.wikipedia.org/w/index.php?oldid=1152128280",
+   "fixtures": [
+    "ipl-1359514"
+   ]
+  },
+  {
+   "team_id": "ipl-sunrisers-hyderabad",
+   "season": 2023,
+   "revision": 1152116636,
+   "published": "2023-04-28T09:06:13Z",
+   "url": "https://en.wikipedia.org/w/index.php?oldid=1152116636",
+   "fixtures": [
+    "ipl-1359514"
+   ]
+  },
+  {
+   "team_id": "ipl-lucknow-super-giants",
+   "season": 2023,
+   "revision": 1154938989,
+   "published": "2023-05-15T17:10:59Z",
+   "url": "https://en.wikipedia.org/w/index.php?oldid=1154938989",
+   "fixtures": [
+    "ipl-1359537"
+   ]
+  },
+  {
+   "team_id": "ipl-mumbai-indians",
+   "season": 2023,
+   "revision": 1154794743,
+   "published": "2023-05-14T18:04:06Z",
+   "url": "https://en.wikipedia.org/w/index.php?oldid=1154794743",
+   "fixtures": [
+    "ipl-1359537"
+   ]
+  },
+  {
+   "team_id": "ipl-delhi-capitals",
+   "season": 2024,
+   "revision": 1215033898,
+   "published": "2024-03-22T18:57:47Z",
+   "url": "https://en.wikipedia.org/w/index.php?oldid=1215033898",
+   "fixtures": [
+    "ipl-1422120"
+   ]
+  },
+  {
+   "team_id": "ipl-punjab-kings",
+   "season": 2024,
+   "revision": 1215032134,
+   "published": "2024-03-22T18:46:16Z",
+   "url": "https://en.wikipedia.org/w/index.php?oldid=1215032134",
+   "fixtures": [
+    "ipl-1422120"
+   ]
+  },
+  {
+   "team_id": "ipl-mumbai-indians",
+   "season": 2024,
+   "revision": 1215849634,
+   "published": "2024-03-27T14:02:19Z",
+   "url": "https://en.wikipedia.org/w/index.php?oldid=1215849634",
+   "fixtures": [
+    "ipl-1422132"
+   ]
+  },
+  {
+   "team_id": "ipl-rajasthan-royals",
+   "season": 2024,
+   "revision": 1216349824,
+   "published": "2024-03-30T13:47:48Z",
+   "url": "https://en.wikipedia.org/w/index.php?oldid=1216349824",
+   "fixtures": [
+    "ipl-1422132"
+   ]
+  }
+ ]
+}

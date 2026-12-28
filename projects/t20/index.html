@@ -1,0 +1,789 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="description"
+      content="A transformer-based framework for probabilistic T20 cricket simulation and predictive modeling.">
+    <meta http-equiv="Content-Security-Policy"
+        content="
+            default-src 'self';
+            script-src 'self' https://cdn.jsdelivr.net;
+            style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://cdn.jsdelivr.net;
+            font-src 'self' https://fonts.gstatic.com https://cdn.jsdelivr.net;
+            img-src 'self' data:;
+            frame-src https://www.youtube.com https://www.youtube-nocookie.com;
+            connect-src 'self';
+            object-src 'none';
+            base-uri 'none';
+            form-action 'none';
+            upgrade-insecure-requests;
+        ">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ashish Sharma | T20 Prediction Model</title>
+    <script src="/theme.js"></script>
+    <link rel="stylesheet" href="/style.css">
+    <link rel="stylesheet" href="/projects/t20/t20.css">
+    <script defer src="/projects/t20/t20.js"></script>
+    
+    <!-- KaTeX mathematical rendering -->
+
+    <link rel="stylesheet"
+        href="https://cdn.jsdelivr.net/npm/katex@0.19.1/dist/katex.min.css"
+        integrity="sha384-WwGtaC6ywCHxA5cstpj/3+xIZvTez8dq2IcBQaXRkenHZ7FVVq1ZROtURwfbtTlG"
+        crossorigin="anonymous">
+
+    <script defer
+            src="https://cdn.jsdelivr.net/npm/katex@0.19.1/dist/katex.min.js"
+            integrity="sha384-a1WQdjRj162i159OYq041X6I4K8NenkrI09LlPmiHg0YOb7CR+wJOraXwK9abpnE"
+            crossorigin="anonymous">
+    </script>
+
+    <script defer
+            src="https://cdn.jsdelivr.net/npm/katex@0.19.1/dist/contrib/auto-render.min.js"
+            integrity="sha384-bjyGPfbij8/NDKJhSGZNP/khQVgtHUE5exjm4Ydllo42FwIgYsdLO2lXGmRBf5Mz"
+            crossorigin="anonymous">
+    </script>
+
+
+    <script defer src="/math.js"></script>
+
+    <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
+    <script defer src="/progress.js"></script>
+    <meta name="format-detection" content="telephone=no">
+</head>
+
+<body>
+    <header>
+        <a href="/" class="nav-logo" aria-label="Homepage">AS</a>
+        <nav aria-label="Main navigation">
+            <a href="/">About</a>
+            <a href="/experience/">Experience</a>
+            <a href="/projects/" class="active">Projects</a>
+            <a href="/music/">Music</a>
+            <a href="/connect/">Connect with Me</a>
+
+            <button id="theme-toggle"
+                    class="theme-toggle"
+                    type="button"
+                    aria-label="Toggle color theme">
+
+                <svg class="moon-icon"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.8"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    aria-hidden="true">
+                    <path d="M20.9 13.35A9 9 0 0 1
+                            10.65 3.1 9 9 0 1 0
+                            20.9 13.35Z"/>
+                </svg>
+
+                <svg class="sun-icon"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.8"
+                    stroke-linecap="round"
+                    aria-hidden="true">
+                    <circle cx="12" cy="12" r="4"/>
+                    <path d="M12 2v2 M12 20v2
+                            M2 12h2 M20 12h2
+                            M4.93 4.93l1.42 1.42
+                            M17.65 17.65l1.42 1.42
+                            M4.93 19.07l1.42-1.42
+                            M17.65 6.35l1.42-1.42"/>
+                </svg>
+
+            </button>
+
+        </nav>
+    </header>
+
+    
+<main>
+
+    <a href="/projects/" class="back-link">
+        &larr; All Projects
+    </a>
+
+    <h1 class="page-title project-title">
+        T20 Cricket Prediction Model
+    </h1>
+
+    <p class="project-subtitle">
+        Transformer-Based Monte Carlo Simulation
+    </p>
+
+    <!-- Interactive simulation interface -->
+
+    <section class="t20-demo" id="simulation">
+
+        <div class="t20-demo-header">
+
+            <h2>Historical Match Simulation</h2>
+
+            <span class="t20-demo-label">
+                IPL &middot; Research Demonstration
+            </span>
+
+        </div>
+
+        
+        <div id="t20-simulator" class="t20-simulator">
+
+            <div class="t20-controls">
+                <label for="fixture-select">Historical fixture</label>
+                <select id="fixture-select"></select>
+            </div>
+
+            <div id="t20-match-summary"></div>
+
+            <div class="t20-panel">
+                <div class="t20-panel-heading">
+                    <h3>Match Outcome Probabilities</h3>
+                    <span>1,024 simulated matches</span>
+                </div>
+                <div id="t20-probabilities"></div>
+            </div>
+
+            <div class="t20-panel">
+                <div class="t20-panel-heading">
+                    <h3>Innings Progression</h3>
+
+                    <div class="t20-view-controls">
+                        <select id="innings-select" aria-label="Select innings">
+                            <option value="0">First innings</option>
+                            <option value="1">Second innings</option>
+                        </select>
+
+                        <select id="path-select" aria-label="Select simulation">
+                            <option value="0">Simulation 1</option>
+                            <option value="1">Simulation 2</option>
+                            <option value="2">Simulation 3</option>
+                            <option value="3">Simulation 4</option>
+                            <option value="4">Simulation 5</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div id="t20-progression"></div>
+
+                <div class="t20-legend">
+                    <span class="legend-actual">Actual</span>
+                    <span class="legend-simulated">Selected simulation</span>
+                    <span class="legend-median">Predictive median</span>
+                    <span class="legend-interval">80% predictive interval</span>
+                    <span class="legend-wicket">Wicket</span>
+                </div>
+
+                <p class="t20-note">
+                    Predictive intervals summarize all 1,024 paths.
+                    Completed innings retain their final scores in the
+                    subsequent aggregate over-by-over statistics.
+                </p>
+            </div>
+            
+            <div class="t20-panel">
+
+                <div class="t20-panel-heading">
+                    <h3>Matchcards</h3>
+                    <span>Selected innings and simulation</span>
+                </div>
+
+                <div class="t20-scorecard-grid">
+                    <div id="t20-actual-card"></div>
+                    <div id="t20-simulated-card"></div>
+                </div>
+
+            </div>
+            
+            <div class="t20-panel">
+
+                <div class="t20-panel-heading">
+                    <h3>Innings Total Distribution</h3>
+                    <span>1,024 simulated matches</span>
+                </div>
+
+                <div id="t20-total-stats" class="t20-stat-grid"></div>
+
+                <div id="t20-total-histogram"></div>
+
+                <div class="t20-legend">
+                    <span class="legend-distribution">Simulated totals</span>
+                    <span class="legend-actual">Actual total</span>
+                    <span class="legend-mean">Predictive mean</span>
+                </div>
+
+                <p class="t20-note" id="t20-total-note"></p>
+
+            </div>
+
+            <div class="t20-panel">
+
+                <div class="t20-panel-heading">
+                    <h3>Player Predictive Distribution</h3>
+                    <span>Regular innings only</span>
+                </div>
+
+                <div class="t20-player-controls">
+
+                    <div class="t20-control-field">
+                        <label for="player-select">Player</label>
+                        <select id="player-select"></select>
+                    </div>
+
+                    <div class="t20-control-field">
+                        <label for="player-metric">Statistic</label>
+                        <select id="player-metric">
+                            <option value="runs">Runs scored</option>
+                            <option value="wickets">Wickets taken</option>
+                        </select>
+                    </div>
+
+                </div>
+
+                <div id="t20-player-stats" class="t20-stat-grid"></div>
+
+                <div id="t20-player-histogram"></div>
+
+                <div class="t20-legend">
+                    <span class="legend-distribution">Simulated outcomes</span>
+                    <span class="legend-actual">Actual outcome</span>
+                    <span class="legend-mean">Predictive mean</span>
+                </div>
+
+                <div id="t20-player-participation"></div>
+
+                <p class="t20-note" id="t20-player-note"></p>
+
+            </div>
+
+
+            
+
+            <div class="t20-panel">
+                <details class="t20-disclosure">
+                    <summary>Data, methodology and attribution</summary>
+                    <div id="t20-attribution"></div>
+                </details>
+            </div>
+
+            <p id="t20-status" role="status" aria-live="polite"></p>
+
+        </div>
+
+
+        <p class="t20-demo-caption">
+            Five historical development fixtures, each with 1,024
+            precomputed Monte Carlo simulations. Fixtures and individual
+            trajectories were selected using fixed rules rather than
+            predictive accuracy. These results are illustrative and
+            do not constitute independent predictive validation.
+        </p>
+
+    </section>
+
+    <!-- Written project documentation -->
+
+    
+<section class="project" id="t20-methodology">
+
+    <h2>Project Introduction</h2>
+
+    <p>
+        I wanted to build a model that would probabilistically predict
+        cricket match outcomes and statistics after the toss, but before
+        the first delivery. I chose cricket due to the amount of
+        ball-by-ball data that exists on the internet, as well as my
+        own interest in the sport.
+    </p>
+
+    <p>
+        I started by training a decoder-only transformer model to allow
+        for delivery-to-delivery attention within a match, based on
+        input variables describing the game state at a certain delivery.
+        I also incorporated a temporal correction function that would
+        track current IPL trends (e.g. increasing boundary frequencies)
+        and adjust the probability distribution produced by the
+        transformer. Finally, I included a set of tactical decision
+        models that would predict captains' decisions, such as who to
+        let bowl in certain overs, batting order changes, and Impact
+        Player substitutions.
+    </p>
+
+    <h2>Dataset and Training</h2>
+
+    <p>
+        The dataset encompassed historical IPL matches, supplemented
+        by men's international T20 data and data from the BBL, PSL,
+        CPL, and SA20. Nonstandard match conditions were flagged
+        for exclusion from the relevant modeling and evaluation
+        pipelines.
+    </p>
+
+    <p>
+        The following rolling training and evaluation windows were
+        planned, with the held-out tests and production inference
+        ultimately left unexecuted:
+    </p>
+
+    <table>
+        <thead>
+            <tr>
+                <th>Training Window</th>
+                <th>Evaluation Season</th>
+                <th>Purpose</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td>2013–2022</td>
+                <td>2023</td>
+                <td>Validation</td>
+            </tr>
+            <tr>
+                <td>2014–2023</td>
+                <td>2024</td>
+                <td>Validation</td>
+            </tr>
+            <tr>
+                <td>2015–2024</td>
+                <td>2025</td>
+                <td>Planned Test</td>
+            </tr>
+            <tr>
+                <td>2016–2025</td>
+                <td>2026</td>
+                <td>Planned Test</td>
+            </tr>
+            <tr>
+                <td>2017–2026</td>
+                <td>2027</td>
+                <td>Planned Production</td>
+            </tr>
+        </tbody>
+    </table>
+
+    <h2>Transformer Architecture</h2>
+
+    <p>
+        I constructed a loss function that distinguished between IPL
+        and non-IPL deliveries while assigning exponentially decreasing
+        weights to older observations:
+    </p>
+
+    \[
+        \mathcal{L}(\theta)
+        =
+        (1-\lambda)\mathcal{L}_{\mathrm{IPL}}(\theta)
+        +
+        \lambda\mathcal{L}_{\mathrm{nonIPL}}(\theta)
+    \]
+
+    <p>
+        For each training domain \(D\), the weighted categorical
+        negative log-likelihood is given by
+    </p>
+
+    \[
+        \mathcal{L}_D(\theta)
+        =
+        -
+        \frac{
+            \displaystyle\sum_{m\in D}w_m
+            \sum_{t=1}^{T_m}
+            \log p_\theta(y_{m,t}\mid S_{m,t})
+        }{
+            \displaystyle\sum_{m\in D}w_m T_m
+        }.
+    \]
+
+    <p>
+        Here, \(S_{m,t}\) represents the game state at delivery
+        \(t\) of match \(m\), \(y_{m,t}\) is its realized outcome,
+        and \(T_m\) is the number of eligible deliveries.
+        Recency weights are defined by
+    </p>
+
+    \[
+        w_m=2^{-\Delta t_m/H},
+        \qquad
+        H=4\text{ years}.
+    \]
+
+    <p>
+        The final selected value of \(\lambda\) was \(0.75\),
+        assigning 75% of the aggregate training objective to
+        non-IPL deliveries.
+    </p>
+
+    <p>
+        The following architectural decisions characterized the
+        transformer, with several hyperparameters adjusted during
+        development:
+    </p>
+
+    <table>
+        <thead>
+            <tr>
+                <th>Parameter</th>
+                <th>Value</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td>Model Dimension</td>
+                <td>\(d=128\)</td>
+            </tr>
+            <tr>
+                <td>Transformer Layers</td>
+                <td>4</td>
+            </tr>
+            <tr>
+                <td>Attention Heads per Layer</td>
+                <td>4</td>
+            </tr>
+            <tr>
+                <td>Feed-Forward Dimension</td>
+                <td>384</td>
+            </tr>
+            <tr>
+                <td>Context Capacity</td>
+                <td>512 deliveries</td>
+            </tr>
+            <tr>
+                <td>Nonlinear Activation</td>
+                <td>GELU</td>
+            </tr>
+            <tr>
+                <td>Dropout</td>
+                <td>0.10</td>
+            </tr>
+            <tr>
+                <td>Peak Learning Rate</td>
+                <td>\(\eta=10^{-3}\)</td>
+            </tr>
+            <tr>
+                <td>Trainable Parameters</td>
+                <td>Approximately 1.05 million</td>
+            </tr>
+            <tr>
+                <td>Ensemble Members</td>
+                <td>2</td>
+            </tr>
+        </tbody>
+    </table>
+
+    <p>
+        The resulting logits were passed through a masked softmax
+        to produce a probability distribution over 364 mutually
+        exclusive joint delivery outcomes:
+    </p>
+
+    \[
+        p_{\theta,t}(k)
+        =
+        \frac{
+            \exp(z_{\theta,t,k})
+        }{
+            \displaystyle\sum_{j\in\mathcal{A}_t}
+            \exp(z_{\theta,t,j})
+        },
+        \qquad k\in\mathcal{A}_t,
+    \]
+
+    <p>
+        where \(\mathcal{A}_t\) denotes the set of legally possible
+        outcomes given the current game state. All other outcomes
+        are assigned zero probability. The probability distributions
+        of two independently trained transformers were then averaged.
+    </p>
+
+    \[
+        \bar{p}_t(k)
+        =
+        \frac{1}{2}
+        \sum_{i=1}^{2}p_{\theta_i,t}(k).
+    \]
+
+    <h2>Temporal Calibration</h2>
+
+    <p>
+        The temporal correction function corrects for evolving IPL
+        trends based on a seven-dimensional outcome vector consisting
+        of indicator functions for the following:
+    </p>
+
+    \[
+        \mathbf{a}(k)=
+        \begin{pmatrix}
+            \mathbb{1}_{\mathrm{dot}}(k)\\
+            \mathbb{1}_{\mathrm{four}}(k)\\
+            \mathbb{1}_{\mathrm{six}}(k)\\
+            \mathbb{1}_{\mathrm{wicket}}(k)\\
+            \mathbb{1}_{\mathrm{wide}}(k)\\
+            \mathbb{1}_{\mathrm{no\ ball}}(k)\\
+            \mathbb{1}_{\mathrm{other\ extras}}(k)
+        \end{pmatrix}.
+    \]
+
+    <p>
+        These were estimated over three innings phases (powerplay,
+        middle overs, and death overs) to produce a model with 21
+        phase-specific calibration coefficients. The coefficients
+        evolve according to a Gaussian random walk, with additional
+        uncertainty incorporated between seasons:
+    </p>
+
+    \[
+        \boldsymbol{\beta}_m
+        =
+        \boldsymbol{\beta}_{m-1}
+        +
+        \boldsymbol{\varepsilon}_m,
+        \qquad
+        \boldsymbol{\varepsilon}_m
+        \sim\mathcal{N}(\mathbf{0},Q_m).
+    \]
+
+    <p>
+        For a given innings phase \(r\), the correction to outcome
+        \(k\) is
+    </p>
+
+    \[
+        \delta_{m,k}^{(r)}
+        =
+        \mathbf{a}(k)^\top
+        \boldsymbol{\beta}_m^{(r)}.
+    \]
+
+    <p>
+        The forecast means of these coefficients are used to adjust
+        the ensemble's probability distribution through exponential
+        tilting:
+    </p>
+
+    \[
+        q_{m,t}(k)
+        =
+        \frac{
+            \bar{p}_{m,t}(k)
+            \exp(\delta_{m,k}^{(r)})
+        }{
+            \displaystyle\sum_{j\in\mathcal{A}_t}
+            \bar{p}_{m,t}(j)
+            \exp(\delta_{m,j}^{(r)})
+        }.
+    \]
+
+    <h2>Tactical Decision Models</h2>
+
+    <p>
+        Finally, a set of tactical decision models was trained to
+        provide probabilities for certain legal decisions that a
+        captain could make mid-game. The principal models employed
+        regularized conditional logistic regression, combining
+        historical player-selection tendencies with contextual
+        game-state variables:
+    </p>
+
+    \[
+        \pi(i\mid S_t)
+        =
+        \frac{
+            \exp\left(
+                \alpha\log w_i+
+                \boldsymbol{\psi}^{\top}\mathbf{x}_{i,t}
+            \right)
+        }{
+            \displaystyle\sum_{j\in\mathcal{E}_t}
+            \exp\left(
+                \alpha\log w_j+
+                \boldsymbol{\psi}^{\top}\mathbf{x}_{j,t}
+            \right)
+        }.
+    \]
+
+    <p>
+        Here, \(w_i\) represents a historical player-selection
+        propensity, \(\mathbf{x}_{i,t}\) contains contextual features,
+        and \(\mathcal{E}_t\) is the set of legally eligible
+        candidates.
+    </p>
+
+    <h2>Monte Carlo Simulation</h2>
+
+    <p>
+        The resulting probability distributions were fed into an
+        autoregressive Monte Carlo simulation. At each delivery,
+        applicable tactical decisions and a delivery outcome were
+        sampled, and the game state was updated according to the
+        rules of cricket.
+    </p>
+
+    \[
+        Y_t^{(s)}
+        \sim q(\cdot\mid S_t^{(s)})
+    \]
+
+    \[
+        S_{t+1}^{(s)}
+        =
+        F(S_t^{(s)},Y_t^{(s)},A_t^{(s)}),
+    \]
+
+    <p>
+        where \(A_t^{(s)}\) represents the applicable tactical
+        decisions and \(F\) is the game-state transition function.
+        Given \(N\) simulated matches, the probability of an event
+        \(E\) can be estimated by
+    </p>
+
+    \[
+        \widehat{\mathbb{P}}(E)
+        =
+        \frac{1}{N}
+        \sum_{s=1}^{N}
+        \mathbb{1}_E(M^{(s)}).
+    \]
+
+    <p>
+        Through attention key-value caching, batched inference,
+        incremental feature construction, and multiprocessing,
+        I was able to substantially reduce the computational
+        requirements of the simulation.
+    </p>
+
+    <table>
+        <thead>
+            <tr>
+                <th>Metric</th>
+                <th>Result</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td>Single-Threaded Simulation Speedup</td>
+                <td>80&times;</td>
+            </tr>
+            <tr>
+                <td>Runtime for 10,000 Matches (Apple M3)</td>
+                <td>2 min 51 sec</td>
+            </tr>
+            <tr>
+                <td>Deliveries Audited by an Independent Implementation</td>
+                <td>899,065</td>
+            </tr>
+            <tr>
+                <td>Passing Tests at Stage 7D</td>
+                <td>2,105</td>
+            </tr>
+        </tbody>
+    </table>
+
+    <h2>Results and Limitations</h2>
+
+    <p>
+        By the time I got to the validation stage, I ran into some
+        disappointing results: the transformer architecture produced
+        broadly reasonable simulated matches, but the resulting
+        predictive distributions did not demonstrate sufficient
+        predictive skill over simpler statistical benchmarks.
+    </p>
+
+    <p>
+        The following results were obtained from a preliminary
+        evaluation of 72 IPL fixtures from 2022–2024:
+    </p>
+
+    <table>
+        <thead>
+            <tr>
+                <th>Metric</th>
+                <th>Model</th>
+                <th>Benchmark</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td>Winner Accuracy</td>
+                <td>47.2%</td>
+                <td>50.0%</td>
+            </tr>
+            <tr>
+                <td>Winner Brier Score</td>
+                <td>0.258</td>
+                <td>0.250</td>
+            </tr>
+            <tr>
+                <td>Winner AUC</td>
+                <td>0.44</td>
+                <td>0.50</td>
+            </tr>
+            <tr>
+                <td>Player Runs CRPS</td>
+                <td>8.02</td>
+                <td>8.03</td>
+            </tr>
+            <tr>
+                <td>Player Wickets CRPS</td>
+                <td>0.279</td>
+                <td>0.284</td>
+            </tr>
+        </tbody>
+    </table>
+
+    <p>
+        The winner benchmarks represent random or constant 50%
+        predictions, while the player benchmarks incorporate
+        historical performance and typical player roles. Lower
+        Brier and continuous ranked probability scores (CRPS)
+        are preferable.
+    </p>
+
+    <p>
+        These results are drawn from development seasons rather
+        than independent held-out tests. Although they do not
+        conclusively establish an absence of predictive skill,
+        the limited improvement over simpler benchmarks was
+        disappointing given the complexity of the model.
+    </p>
+
+    <p>
+        For this reason, combined with the relative lack of
+        independent match-level data compared to the complexity
+        of cricket game-state representations, and the difficulty
+        of differentiating individual player and team abilities,
+        I decided to terminate active model development and
+        direct my efforts toward tennis, which offers a simpler
+        sequential game-state representation and potentially
+        more favorable data requirements.
+    </p>
+
+    <h2>Conclusion</h2>
+
+    <p>
+        Regardless, this was a successful exploration of the
+        ability of transformers to generate complete probabilistic
+        sports simulations. I am encouraged by my findings here,
+        and feel that I am in a good position to apply a similar
+        model architecture to sports that are better suited to
+        my computational and data access limitations.
+    </p>
+
+    <p class="back-to-top">
+        <a href="#">&uarr; Back to top</a>
+    </p>
+
+</section>
+
+
+</main>
+
+</body>
+</html>

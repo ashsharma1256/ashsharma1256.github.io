@@ -1,0 +1,280 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="description" content="Finderscope: an interactive astronomical observation and astrophotography planner.">
+    <meta http-equiv="Content-Security-Policy"
+        content="
+            default-src 'self';
+            script-src 'self' https://cdn.jsdelivr.net;
+            style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://cdn.jsdelivr.net;
+            font-src 'self' https://fonts.gstatic.com https://cdn.jsdelivr.net;
+            img-src 'self' data:;
+            frame-src https://www.youtube.com https://www.youtube-nocookie.com;
+            connect-src 'self';
+            object-src 'none';
+            base-uri 'none';
+            form-action 'none';
+            upgrade-insecure-requests;
+        ">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ashish Sharma | Finderscope</title>
+    <script src="/theme.js"></script>
+    <link rel="stylesheet" href="/style.css">
+    
+    <!-- KaTeX mathematical rendering -->
+
+    <link rel="stylesheet"
+        href="https://cdn.jsdelivr.net/npm/katex@0.19.1/dist/katex.min.css"
+        integrity="sha384-WwGtaC6ywCHxA5cstpj/3+xIZvTez8dq2IcBQaXRkenHZ7FVVq1ZROtURwfbtTlG"
+        crossorigin="anonymous">
+
+    <script defer
+            src="https://cdn.jsdelivr.net/npm/katex@0.19.1/dist/katex.min.js"
+            integrity="sha384-a1WQdjRj162i159OYq041X6I4K8NenkrI09LlPmiHg0YOb7CR+wJOraXwK9abpnE"
+            crossorigin="anonymous">
+    </script>
+
+    <script defer
+            src="https://cdn.jsdelivr.net/npm/katex@0.19.1/dist/contrib/auto-render.min.js"
+            integrity="sha384-bjyGPfbij8/NDKJhSGZNP/khQVgtHUE5exjm4Ydllo42FwIgYsdLO2lXGmRBf5Mz"
+            crossorigin="anonymous">
+    </script>
+
+
+    <script defer src="/math.js"></script>
+
+    <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
+    <script defer src="/progress.js"></script>
+    <meta name="format-detection" content="telephone=no">
+</head>
+
+<body>
+    <header>
+        <a href="/" class="nav-logo" aria-label="Homepage">AS</a>
+        <nav aria-label="Main navigation">
+            <a href="/">About</a>
+            <a href="/experience/">Experience</a>
+            <a href="/projects/" class="active">Projects</a>
+            <a href="/music/">Music</a>
+            <a href="/connect/">Connect with Me</a>
+
+            <button id="theme-toggle"
+                    class="theme-toggle"
+                    type="button"
+                    aria-label="Toggle color theme">
+
+                <svg class="moon-icon"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.8"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    aria-hidden="true">
+                    <path d="M20.9 13.35A9 9 0 0 1
+                            10.65 3.1 9 9 0 1 0
+                            20.9 13.35Z"/>
+                </svg>
+
+                <svg class="sun-icon"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.8"
+                    stroke-linecap="round"
+                    aria-hidden="true">
+                    <circle cx="12" cy="12" r="4"/>
+                    <path d="M12 2v2 M12 20v2
+                            M2 12h2 M20 12h2
+                            M4.93 4.93l1.42 1.42
+                            M17.65 17.65l1.42 1.42
+                            M4.93 19.07l1.42-1.42
+                            M17.65 6.35l1.42-1.42"/>
+                </svg>
+
+            </button>
+
+        </nav>
+    </header>
+
+    <main>
+       <a href="/projects/" class="back-link">
+            &larr; All Projects
+        </a>
+
+        <h1 class="page-title project-title">Finderscope</h1>
+
+        <p class="project-subtitle">
+            Astronomical Observation Planner
+        </p>
+
+        <section class="project" id="finderscope">
+
+            <a class="project-launch"
+            href="https://finderscope.ashishsharma.net"
+            target="_blank"
+            rel="noopener noreferrer">
+                Launch Finderscope ↗
+            </a>
+
+            
+            <p>
+                I wanted to create an application for beginners that would
+                take their location and viewing setup and tell them exactly
+                what to look at, and at what time. While this application
+                already exists for free in the form of SkyView, Stellarium,
+                Tonight’s Sky, and many more places, I was also curious
+                to explore how the math and physics of astronomy are
+                integrated into applications of this sort.
+            </p>
+
+            <h2>Mathematical Points of Interest:</h2>
+
+            <ol>
+                <li>
+                    <strong>Spherical Geometry and Celestial Visibility</strong>
+
+                    <p>
+                        To determine when a celestial object is observable,
+                        its equatorial coordinates are transformed into
+                        observer-dependent horizontal coordinates using
+                        spherical trigonometry:
+                    </p>
+
+                    \[
+                    \sin a = \sin\phi\sin\delta
+                    + \cos\phi\cos\delta\cos H
+                    \]
+
+                    <p>
+                        Here, \(a\) is the object's altitude, \(\phi\) is
+                        the observer's latitude, \(\delta\) is the object's
+                        declination, and \(H\) is its hour angle. For objects
+                        with effectively fixed celestial coordinates, solving
+                        for the limiting hour angle gives
+                    </p>
+
+                    \[
+                    H_{\mathrm{lim}} =
+                    \cos^{-1}\left(
+                    \frac{\sin a_{\min}-\sin\phi\sin\delta}
+                    {\cos\phi\cos\delta}
+                    \right).
+                    \]
+
+                    <p>
+                        This forms part of the basis for calculating nightly
+                        observing windows and seasonal visibility, with
+                        separate treatment for moving objects, polar
+                        conditions, and objects that never rise or set.
+                    </p>
+                </li>
+
+                <li>
+                    <strong>Astrophotography Signal-to-Noise Optimization</strong>
+
+                    <p>
+                        Given a sufficiently calibrated camera and optical
+                        system, the application estimates the accumulated
+                        signal-to-noise ratio across a sequence of exposures
+                        under changing observing conditions:
+                    </p>
+
+                    \[
+                    \mathrm{SNR} =
+                    \frac{\displaystyle\sum_{j=1}^{N} S_jt_j}
+                    {\displaystyle\sqrt{
+                    \sum_{j=1}^{N}
+                    \left[
+                    (S_j+B_j+n_jd_j)t_j+n_jr_j^2
+                    \right]}}
+                    \]
+
+                    <p>
+                        Here, \(S_j\) and \(B_j\) are the source and
+                        background electron rates within the extraction
+                        aperture, \(t_j\) is exposure duration, \(n_j\)
+                        is the number of contributing pixels, \(d_j\)
+                        is the per-pixel dark current, and \(r_j\) is
+                        the per-pixel read noise.
+                    </p>
+
+                    <p>
+                        The acquisition problem involves balancing signal
+                        accumulation against sensor saturation, celestial
+                        motion, field rotation, readout overhead, and
+                        changing atmospheric conditions. The application
+                        uses these constraints to construct conditional
+                        exposure and integration plans.
+                    </p>
+                </li>
+
+                <li>
+                    <strong>Multi-Target Observation Scheduling</strong>
+
+                    <p>
+                        Given a set of celestial objects, user-assigned
+                        priorities, and an available observing session,
+                        the application constructs an itinerary by
+                        seeking to maximize the following objective:
+                    </p>
+
+                    \[
+                    \max_{\pi,\mathbf{t},\mathbf{d}}
+                    \sum_{k=1}^{|\pi|}
+                    p_{\pi_k}
+                    \int_{t_k}^{t_k+d_k}
+                    \frac{Q_{\pi_k}(u)}
+                    {Q_{\pi_k,\mathrm{peak}}^{\mathrm{clear}}}
+                    \,du
+                    \]
+
+                    <p>
+                        Here, \(\pi\) represents the sequence of observing
+                        visits, \(p_i\) is the priority assigned to target
+                        \(i\), \(Q_i(u)\) is its time-dependent suitability,
+                        and \(t_k\) and \(d_k\) are the starting time and
+                        duration of visit \(k\).
+                    </p>
+
+                    <p>
+                        The optimization is subject to astronomical
+                        visibility, equipment constraints, observation
+                        duration limits, and transition overheads:
+                    </p>
+
+                    \[
+                    t_{k+1} \geq t_k+d_k+c_{k,k+1},
+                    \]
+
+                    <p>
+                        where \(c_{k,k+1}\) represents the applicable
+                        setup and transition time between successive
+                        observations.
+                    </p>
+
+                    <p>
+                        The application approaches this combinatorial
+                        optimization problem using interval dynamic
+                        programming and bounded beam search. Normalizing
+                        each target's suitability relative to its own
+                        clear-night peak allows the scheduler to allocate
+                        observing opportunities without assuming that
+                        different categories of celestial objects share
+                        a common physical suitability scale.
+                    </p>
+                </li>
+            </ol>
+
+
+            
+            <p class="back-to-top">
+                <a href="/projects/">&larr; All Projects</a>
+            </p>
+        </section>
+    </main>
+</body>
+</html>
