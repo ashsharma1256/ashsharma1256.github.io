@@ -1,0 +1,152 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="description" content="RouteLab: a cycling route generator using constrained optimization, stochastic search, and geospatial data.">
+    <meta http-equiv="Content-Security-Policy"
+        content="
+            default-src 'self';
+            script-src 'self' https://cdn.jsdelivr.net;
+            style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://cdn.jsdelivr.net;
+            font-src 'self' https://fonts.gstatic.com https://cdn.jsdelivr.net;
+            img-src 'self' data:;
+            frame-src https://www.youtube.com https://www.youtube-nocookie.com;
+            connect-src 'self';
+            object-src 'none';
+            base-uri 'none';
+            form-action 'none';
+            upgrade-insecure-requests;
+        ">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ashish Sharma | Tennis Prediction Model</title>
+    <script src="/theme.js"></script>
+    <link rel="stylesheet" href="/style.css">
+    
+    <!-- KaTeX mathematical rendering -->
+
+    <link rel="stylesheet"
+        href="https://cdn.jsdelivr.net/npm/katex@0.19.1/dist/katex.min.css"
+        integrity="sha384-WwGtaC6ywCHxA5cstpj/3+xIZvTez8dq2IcBQaXRkenHZ7FVVq1ZROtURwfbtTlG"
+        crossorigin="anonymous">
+
+    <script defer
+            src="https://cdn.jsdelivr.net/npm/katex@0.19.1/dist/katex.min.js"
+            integrity="sha384-a1WQdjRj162i159OYq041X6I4K8NenkrI09LlPmiHg0YOb7CR+wJOraXwK9abpnE"
+            crossorigin="anonymous">
+    </script>
+
+    <script defer
+            src="https://cdn.jsdelivr.net/npm/katex@0.19.1/dist/contrib/auto-render.min.js"
+            integrity="sha384-bjyGPfbij8/NDKJhSGZNP/khQVgtHUE5exjm4Ydllo42FwIgYsdLO2lXGmRBf5Mz"
+            crossorigin="anonymous">
+    </script>
+
+
+    <script defer src="/math.js"></script>
+
+    <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
+    <script defer src="/progress.js"></script>
+    <meta name="format-detection" content="telephone=no">
+</head>
+
+<body>
+    <header>
+        <a href="/" class="nav-logo" aria-label="Homepage">AS</a>
+        <nav aria-label="Main navigation">
+            <a href="/">About</a>
+            <a href="/experience/">Experience</a>
+            <a href="/projects/" class="active">Projects</a>
+            <a href="/music/">Music</a>
+            <a href="/connect/">Connect with Me</a>
+
+            <button id="theme-toggle"
+                    class="theme-toggle"
+                    type="button"
+                    aria-label="Toggle color theme">
+
+                <svg class="moon-icon"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.8"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    aria-hidden="true">
+                    <path d="M20.9 13.35A9 9 0 0 1
+                            10.65 3.1 9 9 0 1 0
+                            20.9 13.35Z"/>
+                </svg>
+
+                <svg class="sun-icon"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.8"
+                    stroke-linecap="round"
+                    aria-hidden="true">
+                    <circle cx="12" cy="12" r="4"/>
+                    <path d="M12 2v2 M12 20v2
+                            M2 12h2 M20 12h2
+                            M4.93 4.93l1.42 1.42
+                            M17.65 17.65l1.42 1.42
+                            M4.93 19.07l1.42-1.42
+                            M17.65 6.35l1.42-1.42"/>
+                </svg>
+
+            </button>
+
+        </nav>
+    </header>
+
+    <main>
+       <a href="/projects/" class="back-link">
+            &larr; All Projects
+        </a>
+
+        <h1 class="page-title project-title">RouteLab</h1>
+
+        <p class="project-subtitle">
+            Transformer-based approach to match predictions.
+        </p>
+
+        <section class="project" id="tennis">
+
+            <p>
+                After my initial T20 project, I hypothesized that point-to-point attention
+                may be a viable method to predicting tennis match outcomes. Additionally,
+                tennis solves some of the issues with the cricket model: game states representations
+                are much less complex, and the amount of available data is magnitudes larger.
+            </p>
+
+            <p>
+                As I have been working on this project, attention has again proven to be 
+                a somewhat disappointing mechanism for predicting match outcomes. My guess is that 
+                the model is a bit too large for attention heads to provide much more utility than just
+                a feed-forward network. There is too much game state and player information being encoded
+                in the game state vectors. Additionally, it seems that indivdual points may be too independent
+                of one another, or at least are too close to pure Markov processes for attention to be applicable.
+            </p>
+
+            <p>
+                My plan is to see this project through given the nature of tennis: small improvements in
+                predictive ability can lead to massive improvements in predicting match outcomes since 
+                even lopsided matches can have nearly even point-to-point breakdowns.
+            </p>
+
+            <p>
+                However, this, combined with the outcomes of the T20 project have me increasingly convinced
+                that transformers are best implemented when the utility of attention is obvious. That is, it
+                is unlikely that they will be more successful than other predictive benchmarks in cases where 
+                the value of attention is not immediately clear, unless model size is greatly constrained.
+            </p>
+
+
+            <p class="back-to-top">
+                <a href="/projects/">&larr; All Projects</a>
+            </p>
+        </section>
+    </main>
+</body>
+</html>
