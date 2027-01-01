@@ -1278,3 +1278,128 @@ main strong,
 main b {
     font-weight: 600;
 }
+
+/* Projects page layout */
+
+.projects-layout {
+    display: grid;
+    grid-template-columns: 180px minmax(0, 1fr);
+    gap: 36px;
+    align-items: start;
+}
+
+.projects-content {
+    min-width: 0;
+}
+
+.projects-section + .projects-section {
+    margin-top: 48px;
+}
+
+.projects-section-title {
+    font-size: 25px;
+    font-weight: 600;
+    letter-spacing: -0.5px;
+    margin: 0 0 24px;
+    padding-bottom: 12px;
+    border-bottom: 1px solid var(--border);
+}
+
+/* Projects table of contents */
+
+.projects-sidebar {
+    position: sticky;
+    top: 110px;
+    max-height: calc(100vh - 140px);
+    overflow-y: auto;
+    padding-right: 18px;
+    border-right: 1px solid var(--border);
+}
+
+.projects-toc {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0;
+}
+
+.projects-toc .toc-title {
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--navy);
+    margin: 0 0 12px;
+}
+
+.projects-toc a {
+    display: block;
+    font-size: 14px;
+    line-height: 1.45;
+    padding: 4px 0;
+    border: none;
+    text-decoration: none;
+    color: var(--muted);
+}
+
+.projects-toc .toc-section {
+    color: var(--navy);
+    font-weight: 600;
+    margin-top: 10px;
+}
+
+.projects-toc .toc-project {
+    padding-left: 12px;
+    font-weight: 400;
+}
+
+.projects-toc a:hover {
+    color: var(--navy);
+    text-decoration: underline;
+}
+
+/* Wider layout for the projects index only */
+
+body:has(.projects-page) {
+    max-width: 1400px;
+}
+
+.projects-page .project-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 24px;
+}
+
+.projects-page .project-card h2 {
+    font-size: 23px;
+}
+
+.projects-page .project-card-content {
+    padding: 20px;
+}
+
+/* Responsive projects layout */
+
+@media (max-width: 1150px) {
+    .projects-page .project-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 900px) {
+    .projects-layout {
+        grid-template-columns: 1fr;
+        gap: 28px;
+    }
+
+    .projects-sidebar {
+        position: static;
+        max-height: none;
+        padding: 0 0 20px;
+        border-right: none;
+        border-bottom: 1px solid var(--border);
+    }
+}
+
+@media (max-width: 700px) {
+    .projects-page .project-grid {
+        grid-template-columns: 1fr;
+    }
+}
