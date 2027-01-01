@@ -1,0 +1,130 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="description" content="A transformer-based approach to optimizing decisions in Texas Hold 'Em.">
+    <meta http-equiv="Content-Security-Policy"
+        content="
+            default-src 'self';
+            script-src 'self' https://cdn.jsdelivr.net;
+            style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://cdn.jsdelivr.net;
+            font-src 'self' https://fonts.gstatic.com https://cdn.jsdelivr.net;
+            img-src 'self' data:;
+            frame-src https://www.youtube.com https://www.youtube-nocookie.com;
+            connect-src 'self';
+            object-src 'none';
+            base-uri 'none';
+            form-action 'none';
+            upgrade-insecure-requests;
+        ">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ashish Sharma | Poker Bot</title>
+    <script src="/theme.js"></script>
+    <link rel="stylesheet" href="/style.css">
+    
+    <!-- KaTeX mathematical rendering -->
+
+    <link rel="stylesheet"
+        href="https://cdn.jsdelivr.net/npm/katex@0.19.1/dist/katex.min.css"
+        integrity="sha384-WwGtaC6ywCHxA5cstpj/3+xIZvTez8dq2IcBQaXRkenHZ7FVVq1ZROtURwfbtTlG"
+        crossorigin="anonymous">
+
+    <script defer
+            src="https://cdn.jsdelivr.net/npm/katex@0.19.1/dist/katex.min.js"
+            integrity="sha384-a1WQdjRj162i159OYq041X6I4K8NenkrI09LlPmiHg0YOb7CR+wJOraXwK9abpnE"
+            crossorigin="anonymous">
+    </script>
+
+    <script defer
+            src="https://cdn.jsdelivr.net/npm/katex@0.19.1/dist/contrib/auto-render.min.js"
+            integrity="sha384-bjyGPfbij8/NDKJhSGZNP/khQVgtHUE5exjm4Ydllo42FwIgYsdLO2lXGmRBf5Mz"
+            crossorigin="anonymous">
+    </script>
+
+
+    <script defer src="/math.js"></script>
+
+    <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
+    <script defer src="/progress.js"></script>
+    <meta name="format-detection" content="telephone=no">
+</head>
+
+<body>
+    <header>
+        <a href="/" class="nav-logo" aria-label="Homepage">AS</a>
+        <nav aria-label="Main navigation">
+            <a href="/">About</a>
+            <a href="/experience/">Experience</a>
+            <a href="/projects/" class="active">Projects</a>
+            <a href="/music/">Music</a>
+            <a href="/connect/">Connect with Me</a>
+
+            <button id="theme-toggle"
+                    class="theme-toggle"
+                    type="button"
+                    aria-label="Toggle color theme">
+
+                <svg class="moon-icon"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.8"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    aria-hidden="true">
+                    <path d="M20.9 13.35A9 9 0 0 1
+                            10.65 3.1 9 9 0 1 0
+                            20.9 13.35Z"/>
+                </svg>
+
+                <svg class="sun-icon"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.8"
+                    stroke-linecap="round"
+                    aria-hidden="true">
+                    <circle cx="12" cy="12" r="4"/>
+                    <path d="M12 2v2 M12 20v2
+                            M2 12h2 M20 12h2
+                            M4.93 4.93l1.42 1.42
+                            M17.65 17.65l1.42 1.42
+                            M4.93 19.07l1.42-1.42
+                            M17.65 6.35l1.42-1.42"/>
+                </svg>
+
+            </button>
+
+        </nav>
+    </header>
+
+    <main>
+       <a href="/projects/" class="back-link">
+            &larr; All Projects
+        </a>
+
+        <h1 class="page-title project-title">Transformer Poker Bot</h1>
+
+        <p class="project-subtitle">
+            Transformer-based approach to playing better poker.
+        </p>
+
+        <section class="project" id="poker">
+
+            <p>
+                GTO programs utilizing mixed strategies are generally the best performing poker bots. However, 
+                against the same set of opponents with relatively invariant behavior, a transformer may 
+                provide decent results as it adapts to their patterns. I hope to show this result and to 
+                potentially achieve success in more random game environments.
+            </p>
+
+
+            <p class="back-to-top">
+                <a href="/projects/">&larr; All Projects</a>
+            </p>
+        </section>
+    </main>
+</body>
+</html>
